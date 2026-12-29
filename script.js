@@ -3,6 +3,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  const founderPhoto = document.querySelector(".founder-photo img");
+  if (founderPhoto) {
+    const showFounderPhoto = () => founderPhoto.closest(".founder-photo").classList.add("has-photo");
+    if (founderPhoto.complete && founderPhoto.naturalWidth > 0) {
+      showFounderPhoto();
+    } else {
+      founderPhoto.addEventListener("load", showFounderPhoto, { once: true });
+    }
+  }
+
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
   if (toggle && nav) {
